@@ -1,0 +1,850 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Apex Learning Network — Admission FAQ & Blog</title>
+<meta name="description" content="Expert guidance on college admissions in Bangalore. Management quota, NRI quota, engineering, medical, dental admissions — answered 24/7.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --primary: #1B3A6B;
+  --accent: #E8622A;
+  --accent-light: #FDF0EA;
+  --surface: #F7F8FA;
+  --border: #E4E7EC;
+  --text: #1A1F2E;
+  --muted: #6B7280;
+  --white: #FFFFFF;
+  --success: #16a34a;
+  --radius: 10px;
+  --shadow: 0 1px 3px rgba(0,0,0,0.08), 0 4px 16px rgba(0,0,0,0.04);
+}
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: 'Inter', sans-serif; color: var(--text); background: var(--white); font-size: 15px; line-height: 1.6; }
+a { color: inherit; text-decoration: none; }
+img { max-width: 100%; }
+
+/* NAV */
+nav {
+  background: var(--primary);
+  padding: 0 2rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 60px;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+.nav-logo { color: #fff; font-family: 'Playfair Display', serif; font-size: 20px; letter-spacing: -0.3px; }
+.nav-logo span { color: var(--accent); }
+.nav-links { display: flex; gap: 4px; }
+.nav-links button {
+  background: none; border: none; color: rgba(255,255,255,0.75);
+  padding: 6px 14px; border-radius: 6px; cursor: pointer; font-size: 14px; font-family: 'Inter', sans-serif;
+}
+.nav-links button:hover, .nav-links button.active { background: rgba(255,255,255,0.12); color: #fff; }
+.nav-links button.nav-write {
+  background: var(--accent); color: #fff; font-weight: 500;
+}
+.nav-links button.nav-write:hover { background: #d45520; }
+
+/* PAGE SECTIONS */
+.page { display: none; }
+.page.active { display: block; }
+
+/* HERO */
+.hero {
+  background: linear-gradient(135deg, var(--primary) 0%, #2d5fa6 100%);
+  color: #fff;
+  padding: 5rem 2rem 4rem;
+  text-align: center;
+}
+.hero-eyebrow {
+  display: inline-block;
+  background: rgba(232,98,42,0.25);
+  border: 1px solid rgba(232,98,42,0.5);
+  color: #ffb899;
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  padding: 4px 14px;
+  border-radius: 20px;
+  margin-bottom: 1.5rem;
+}
+.hero h1 { font-family: 'Playfair Display', serif; font-size: clamp(2rem, 5vw, 3.2rem); line-height: 1.15; margin-bottom: 1rem; max-width: 700px; margin-left: auto; margin-right: auto; }
+.hero p { color: rgba(255,255,255,0.75); font-size: 16px; max-width: 540px; margin: 0 auto 2rem; }
+.hero-stats { display: flex; justify-content: center; gap: 3rem; margin-top: 2.5rem; flex-wrap: wrap; }
+.hero-stat { text-align: center; }
+.hero-stat .num { font-family: 'Playfair Display', serif; font-size: 2rem; color: #fff; }
+.hero-stat .lbl { font-size: 12px; color: rgba(255,255,255,0.6); margin-top: 2px; }
+
+/* SEARCH BAR */
+.search-wrap { max-width: 600px; margin: -28px auto 0; padding: 0 1rem; position: relative; z-index: 10; }
+.search-box {
+  display: flex;
+  background: #fff;
+  border-radius: 12px;
+  box-shadow: 0 8px 32px rgba(0,0,0,0.15);
+  overflow: hidden;
+}
+.search-box input {
+  flex: 1; padding: 16px 20px; font-size: 15px; border: none; outline: none; font-family: 'Inter', sans-serif; color: var(--text);
+}
+.search-box button {
+  padding: 0 22px; background: var(--accent); color: #fff; border: none; cursor: pointer; font-size: 20px; flex-shrink: 0;
+}
+
+/* LAYOUT */
+.container { max-width: 1100px; margin: 0 auto; padding: 0 1.5rem; }
+.section { padding: 3rem 0; }
+.section-title { font-family: 'Playfair Display', serif; font-size: 1.6rem; margin-bottom: 0.4rem; }
+.section-sub { color: var(--muted); font-size: 14px; margin-bottom: 2rem; }
+
+/* CATEGORY CHIPS */
+.chips { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 1.5rem; }
+.chip {
+  padding: 6px 16px; border-radius: 20px; border: 1px solid var(--border);
+  font-size: 13px; cursor: pointer; background: var(--white); color: var(--muted); transition: all 0.15s;
+}
+.chip:hover { border-color: var(--primary); color: var(--primary); }
+.chip.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+
+/* FAQ ACCORDION */
+.faq-grid { display: flex; flex-direction: column; gap: 8px; }
+.faq-item {
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  overflow: hidden;
+  background: var(--white);
+}
+.faq-q {
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 16px 20px; cursor: pointer; font-size: 14px; font-weight: 500; gap: 12px;
+  transition: background 0.15s; user-select: none;
+}
+.faq-q:hover { background: var(--surface); }
+.faq-toggle { width: 22px; height: 22px; border-radius: 50%; background: var(--surface); border: 1px solid var(--border); display: flex; align-items: center; justify-content: center; flex-shrink: 0; font-size: 14px; color: var(--muted); transition: transform 0.2s; }
+.faq-item.open .faq-toggle { transform: rotate(45deg); background: var(--accent); border-color: var(--accent); color: #fff; }
+.faq-a { display: none; padding: 0 20px 16px; font-size: 14px; color: var(--muted); line-height: 1.7; border-top: 1px solid var(--border); padding-top: 14px; }
+.faq-item.open .faq-a { display: block; }
+.faq-item.open { border-color: var(--primary); }
+
+/* NO RESULT */
+.no-result { text-align: center; padding: 3rem; color: var(--muted); display: none; }
+.no-result .icon { font-size: 2.5rem; margin-bottom: 0.5rem; }
+
+/* BLOG PAGE */
+.blog-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 1.5rem; }
+.blog-card {
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  overflow: hidden;
+  background: var(--white);
+  transition: box-shadow 0.2s, transform 0.2s;
+  cursor: pointer;
+}
+.blog-card:hover { box-shadow: var(--shadow); transform: translateY(-2px); }
+.blog-card-img {
+  height: 180px;
+  background: linear-gradient(135deg, var(--primary) 0%, #3d72bb 100%);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 3rem; color: rgba(255,255,255,0.4);
+  position: relative;
+  overflow: hidden;
+}
+.blog-card-img .cat-badge {
+  position: absolute; top: 12px; left: 12px;
+  background: var(--accent); color: #fff; font-size: 11px; font-weight: 500;
+  padding: 3px 10px; border-radius: 20px;
+}
+.blog-card-body { padding: 1.25rem; }
+.blog-card-date { font-size: 12px; color: var(--muted); margin-bottom: 6px; }
+.blog-card-title { font-weight: 600; font-size: 15px; line-height: 1.4; margin-bottom: 8px; }
+.blog-card-excerpt { font-size: 13px; color: var(--muted); line-height: 1.6; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+.blog-card-footer { padding: 10px 1.25rem; border-top: 1px solid var(--border); display: flex; align-items: center; justify-content: space-between; font-size: 12px; color: var(--muted); }
+.read-more { color: var(--accent); font-weight: 500; font-size: 13px; }
+
+/* BLOG FULL VIEW */
+.blog-full { max-width: 740px; margin: 0 auto; padding: 2.5rem 1.5rem; }
+.blog-full-back { color: var(--primary); font-size: 13px; cursor: pointer; margin-bottom: 1.5rem; display: inline-flex; align-items: center; gap: 4px; }
+.blog-full-cat { display: inline-block; background: var(--accent-light); color: var(--accent); font-size: 12px; font-weight: 500; padding: 3px 12px; border-radius: 20px; margin-bottom: 1rem; }
+.blog-full h1 { font-family: 'Playfair Display', serif; font-size: clamp(1.5rem, 4vw, 2.2rem); line-height: 1.2; margin-bottom: 1rem; }
+.blog-full-meta { color: var(--muted); font-size: 13px; margin-bottom: 2rem; padding-bottom: 1.5rem; border-bottom: 1px solid var(--border); display: flex; gap: 1.5rem; flex-wrap: wrap; }
+.blog-full-content { font-size: 15px; line-height: 1.8; color: #374151; }
+.blog-full-content h2 { font-family: 'Playfair Display', serif; font-size: 1.3rem; color: var(--text); margin: 2rem 0 0.75rem; }
+.blog-full-content h3 { font-size: 1rem; font-weight: 600; color: var(--text); margin: 1.5rem 0 0.5rem; }
+.blog-full-content p { margin-bottom: 1.2rem; }
+.blog-full-content ul { margin: 0.75rem 0 1.2rem 1.5rem; }
+.blog-full-content li { margin-bottom: 6px; }
+.blog-full-content blockquote { border-left: 3px solid var(--accent); padding: 0.75rem 1.25rem; background: var(--accent-light); border-radius: 0 8px 8px 0; margin: 1.5rem 0; font-style: italic; color: #7c4a2e; }
+
+/* WRITE PAGE */
+.write-container { max-width: 860px; margin: 0 auto; padding: 2.5rem 1.5rem; }
+.write-container h2 { font-family: 'Playfair Display', serif; font-size: 1.6rem; margin-bottom: 0.4rem; }
+.write-container .sub { color: var(--muted); font-size: 14px; margin-bottom: 2rem; }
+.form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-bottom: 1rem; }
+.form-group { display: flex; flex-direction: column; gap: 6px; margin-bottom: 1rem; }
+.form-group label { font-size: 13px; font-weight: 500; color: var(--text); }
+.form-group input, .form-group select, .form-group textarea {
+  padding: 10px 14px; border: 1px solid var(--border); border-radius: 8px;
+  font-size: 14px; font-family: 'Inter', sans-serif; color: var(--text);
+  outline: none; transition: border-color 0.15s; background: var(--white);
+}
+.form-group input:focus, .form-group select:focus, .form-group textarea:focus { border-color: var(--primary); }
+.form-group textarea { resize: vertical; }
+.toolbar {
+  display: flex; gap: 6px; flex-wrap: wrap; padding: 8px 12px;
+  border: 1px solid var(--border); border-bottom: none;
+  border-radius: 8px 8px 0 0; background: var(--surface);
+}
+.toolbar button {
+  padding: 5px 10px; font-size: 12px; font-weight: 500; border: 1px solid var(--border);
+  border-radius: 5px; cursor: pointer; background: var(--white); color: var(--text); font-family: 'Inter', sans-serif;
+  transition: all 0.15s;
+}
+.toolbar button:hover { background: var(--primary); color: #fff; border-color: var(--primary); }
+.content-editor {
+  width: 100%; min-height: 380px; padding: 16px; border: 1px solid var(--border);
+  border-radius: 0 0 8px 8px; font-size: 14px; font-family: 'Inter', sans-serif;
+  color: var(--text); line-height: 1.8; outline: none; resize: vertical;
+}
+.content-editor:focus { border-color: var(--primary); }
+.form-actions { display: flex; gap: 12px; justify-content: flex-end; margin-top: 1.5rem; flex-wrap: wrap; }
+.btn { padding: 10px 22px; border-radius: 8px; font-size: 14px; font-weight: 500; cursor: pointer; border: none; font-family: 'Inter', sans-serif; transition: all 0.15s; }
+.btn-primary { background: var(--primary); color: #fff; }
+.btn-primary:hover { background: #152f58; }
+.btn-accent { background: var(--accent); color: #fff; }
+.btn-accent:hover { background: #d45520; }
+.btn-ghost { background: none; border: 1px solid var(--border); color: var(--muted); }
+.btn-ghost:hover { border-color: var(--primary); color: var(--primary); }
+.preview-box {
+  border: 1px solid var(--border); border-radius: var(--radius);
+  padding: 1.5rem; margin-top: 1.5rem; background: var(--surface); display: none;
+}
+.preview-box h3 { font-family: 'Playfair Display', serif; font-size: 1.2rem; margin-bottom: 0.75rem; border-bottom: 1px solid var(--border); padding-bottom: 0.75rem; }
+.success-toast {
+  position: fixed; bottom: 2rem; right: 2rem; background: var(--success); color: #fff;
+  padding: 12px 20px; border-radius: 8px; font-size: 14px; font-weight: 500;
+  box-shadow: var(--shadow); display: none; z-index: 999; animation: slideUp 0.3s ease;
+}
+@keyframes slideUp { from { transform: translateY(20px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
+
+/* MANAGE PAGE */
+.manage-table { width: 100%; border-collapse: collapse; }
+.manage-table th { background: var(--surface); font-size: 12px; font-weight: 600; text-align: left; padding: 10px 14px; border-bottom: 1px solid var(--border); color: var(--muted); text-transform: uppercase; letter-spacing: 0.5px; }
+.manage-table td { padding: 12px 14px; border-bottom: 1px solid var(--border); font-size: 14px; vertical-align: middle; }
+.manage-table tr:hover td { background: var(--surface); }
+.badge { display: inline-block; padding: 3px 10px; border-radius: 20px; font-size: 11px; font-weight: 500; }
+.badge-published { background: #dcfce7; color: #15803d; }
+.badge-draft { background: #fef9c3; color: #a16207; }
+.action-btn { padding: 5px 12px; border-radius: 6px; font-size: 12px; cursor: pointer; font-family: 'Inter', sans-serif; border: 1px solid var(--border); background: var(--white); color: var(--muted); transition: all 0.15s; margin-right: 4px; }
+.action-btn:hover { border-color: var(--primary); color: var(--primary); }
+.action-btn.del:hover { border-color: #dc2626; color: #dc2626; }
+
+/* FOOTER */
+footer { background: var(--primary); color: rgba(255,255,255,0.7); padding: 2rem; text-align: center; font-size: 13px; }
+footer strong { color: #fff; }
+
+/* RESPONSIVE */
+@media (max-width: 640px) {
+  .form-row { grid-template-columns: 1fr; }
+  .nav-links button { padding: 6px 8px; font-size: 12px; }
+  .hero { padding: 3rem 1rem 3rem; }
+  .hero-stats { gap: 1.5rem; }
+  .blog-grid { grid-template-columns: 1fr; }
+}
+
+.empty-state { text-align: center; padding: 4rem 1rem; color: var(--muted); }
+.empty-state .big-icon { font-size: 3rem; margin-bottom: 1rem; }
+.empty-state h3 { font-size: 1.1rem; color: var(--text); margin-bottom: 0.5rem; }
+.tag { display: inline-block; background: var(--accent-light); color: var(--accent); padding: 2px 10px; border-radius: 20px; font-size: 12px; margin-right: 4px; }
+.divider { height: 1px; background: var(--border); margin: 2rem 0; }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">Apex<span>.</span>Learning</div>
+  <div class="nav-links">
+    <button class="active" onclick="showPage('home',this)">FAQ</button>
+    <button onclick="showPage('blog',this)">Blog</button>
+    <button class="nav-write" onclick="showPage('write',this)">+ Write</button>
+    <button onclick="showPage('manage',this)">Manage</button>
+  </div>
+</nav>
+
+<!-- HOME PAGE (FAQ) -->
+<div id="page-home" class="page active">
+  <div class="hero">
+    <div class="hero-eyebrow">Bangalore College Admissions 2026</div>
+    <h1>Every question about college admissions — answered</h1>
+    <p>Management quota, NRI quota, engineering, medical, dental & law admissions across Karnataka private colleges. Expert guidance, simplified.</p>
+    <div class="hero-stats">
+      <div class="hero-stat"><div class="num">500+</div><div class="lbl">Students placed</div></div>
+      <div class="hero-stat"><div class="num">50+</div><div class="lbl">Colleges covered</div></div>
+      <div class="hero-stat"><div class="num">11</div><div class="lbl">Years experience</div></div>
+      <div class="hero-stat"><div class="num">24/7</div><div class="lbl">Support</div></div>
+    </div>
+  </div>
+
+  <div class="search-wrap">
+    <div class="search-box">
+      <input type="text" id="faqSearch" placeholder="Search — management quota, NEET, KCET, fees…" oninput="filterFAQ(this.value)">
+      <button onclick="filterFAQ(document.getElementById('faqSearch').value)">🔍</button>
+    </div>
+  </div>
+
+  <div class="container section">
+    <div style="display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:1rem;margin-bottom:1.5rem">
+      <div>
+        <div class="section-title">Frequently asked questions</div>
+        <div class="section-sub">Click any question to read the answer</div>
+      </div>
+    </div>
+
+    <div class="chips" id="faqChips">
+      <div class="chip active" onclick="setFAQCat('all',this)">All questions</div>
+      <div class="chip" onclick="setFAQCat('management',this)">Management quota</div>
+      <div class="chip" onclick="setFAQCat('engineering',this)">Engineering</div>
+      <div class="chip" onclick="setFAQCat('medical',this)">Medical / NEET</div>
+      <div class="chip" onclick="setFAQCat('nri',this)">NRI quota</div>
+      <div class="chip" onclick="setFAQCat('fees',this)">Fees & payment</div>
+      <div class="chip" onclick="setFAQCat('process',this)">Admission process</div>
+    </div>
+
+    <div class="faq-grid" id="faqContainer"></div>
+    <div class="no-result" id="faqNoResult">
+      <div class="icon">🔎</div>
+      <div>No questions match your search.</div>
+      <div style="margin-top:0.5rem;font-size:13px">Try a different keyword or <a href="tel:+919880001234" style="color:var(--accent)">call us directly</a>.</div>
+    </div>
+  </div>
+
+  <div style="background:var(--primary);padding:3rem 1rem;text-align:center;color:#fff">
+    <div style="font-family:'Playfair Display',serif;font-size:1.5rem;margin-bottom:0.5rem">Still have questions?</div>
+    <div style="color:rgba(255,255,255,0.7);font-size:14px;margin-bottom:1.5rem">Our counsellors are available Mon–Sat, 9am–7pm</div>
+    <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap">
+      <a href="tel:+919880001234" style="background:var(--accent);color:#fff;padding:12px 24px;border-radius:8px;font-weight:500;font-size:14px">📞 Call now</a>
+      <a href="https://wa.me/919880001234" style="background:rgba(255,255,255,0.15);color:#fff;padding:12px 24px;border-radius:8px;font-weight:500;font-size:14px;border:1px solid rgba(255,255,255,0.3)">💬 WhatsApp</a>
+    </div>
+  </div>
+</div>
+
+<!-- BLOG LIST PAGE -->
+<div id="page-blog" class="page">
+  <div style="background:var(--surface);padding:2.5rem 1.5rem;text-align:center;border-bottom:1px solid var(--border)">
+    <div class="hero-eyebrow" style="background:var(--accent-light);border:1px solid rgba(232,98,42,0.3);color:var(--accent)">Apex Learning Blog</div>
+    <div style="font-family:'Playfair Display',serif;font-size:clamp(1.6rem,4vw,2.2rem);margin-bottom:0.5rem">Admission insights & college guides</div>
+    <div style="color:var(--muted);font-size:14px">Expert articles on Karnataka college admissions, fees, cutoffs, and career guidance</div>
+  </div>
+  <div class="container section">
+    <div class="chips" id="blogChips">
+      <div class="chip active" onclick="setBlogCat('all',this)">All articles</div>
+      <div class="chip" onclick="setBlogCat('Engineering',this)">Engineering</div>
+      <div class="chip" onclick="setBlogCat('Medical',this)">Medical</div>
+      <div class="chip" onclick="setBlogCat('Management',this)">Management quota</div>
+      <div class="chip" onclick="setBlogCat('Dental',this)">Dental</div>
+      <div class="chip" onclick="setBlogCat('Career',this)">Career guidance</div>
+      <div class="chip" onclick="setBlogCat('Law',this)">Law</div>
+    </div>
+    <div class="blog-grid" id="blogGrid"></div>
+    <div class="empty-state" id="blogEmpty" style="display:none">
+      <div class="big-icon">📝</div>
+      <h3>No articles yet in this category</h3>
+      <p>Click <strong>"+ Write"</strong> in the top nav to publish your first article.</p>
+    </div>
+  </div>
+</div>
+
+<!-- BLOG FULL VIEW -->
+<div id="page-blogview" class="page">
+  <div class="blog-full" id="blogFullContent"></div>
+</div>
+
+<!-- WRITE / ADD BLOG PAGE -->
+<div id="page-write" class="page">
+  <div class="write-container">
+    <h2 id="writeTitle">Write a new article</h2>
+    <div class="sub" id="writeSub">Fill in the details below and publish your article to the blog.</div>
+
+    <div class="form-row">
+      <div class="form-group">
+        <label>Article title *</label>
+        <input type="text" id="fTitle" placeholder="e.g. Management Quota Admissions in RVCE 2026">
+      </div>
+      <div class="form-group">
+        <label>Category *</label>
+        <select id="fCategory">
+          <option value="">Select category</option>
+          <option>Engineering</option>
+          <option>Medical</option>
+          <option>Dental</option>
+          <option>Management quota</option>
+          <option>NRI quota</option>
+          <option>Career</option>
+          <option>Law</option>
+          <option>General</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="form-row">
+      <div class="form-group">
+        <label>Author name</label>
+        <input type="text" id="fAuthor" placeholder="e.g. Rishi — Apex Learning" value="Rishi — Apex Learning">
+      </div>
+      <div class="form-group">
+        <label>Status</label>
+        <select id="fStatus">
+          <option value="published">Published (live)</option>
+          <option value="draft">Draft (hidden)</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label>Short excerpt (shown on blog card)</label>
+      <textarea id="fExcerpt" rows="2" placeholder="A 1–2 sentence summary of what this article is about…"></textarea>
+    </div>
+
+    <div class="form-group">
+      <label>Article content * — use the toolbar to add headings, bullet points, and highlights</label>
+      <div class="toolbar">
+        <button onclick="insertTag('h2')">H2</button>
+        <button onclick="insertTag('h3')">H3</button>
+        <button onclick="insertTag('p')">Paragraph</button>
+        <button onclick="insertTag('b')"><strong>Bold</strong></button>
+        <button onclick="insertUL()">• List</button>
+        <button onclick="insertTag('blockquote')">❝ Quote</button>
+        <button onclick="insertDivider()">— Divider</button>
+        <button onclick="previewContent()" style="margin-left:auto;background:var(--primary);color:#fff;border-color:var(--primary)">Preview</button>
+      </div>
+      <textarea class="content-editor" id="fContent" placeholder="Write your article here using HTML tags or plain text.
+
+Example:
+&lt;h2&gt;Introduction&lt;/h2&gt;
+&lt;p&gt;Management quota seats are available at top Bangalore engineering colleges...&lt;/p&gt;
+
+&lt;h2&gt;Eligibility criteria&lt;/h2&gt;
+&lt;ul&gt;
+  &lt;li&gt;Minimum 45% in PCM in Class 12&lt;/li&gt;
+  &lt;li&gt;Karnataka domicile preferred but not mandatory&lt;/li&gt;
+&lt;/ul&gt;
+"></textarea>
+    </div>
+
+    <div class="form-group">
+      <label>Tags (comma separated)</label>
+      <input type="text" id="fTags" placeholder="e.g. RVCE, management quota, 2026, fees">
+    </div>
+
+    <div class="form-actions">
+      <button class="btn btn-ghost" onclick="clearForm()">Clear form</button>
+      <button class="btn btn-primary" onclick="saveDraft()">Save as draft</button>
+      <button class="btn btn-accent" onclick="publishPost()">Publish article →</button>
+    </div>
+
+    <div class="preview-box" id="previewBox">
+      <h3>Preview</h3>
+      <div id="previewContent"></div>
+    </div>
+  </div>
+</div>
+
+<!-- MANAGE PAGE -->
+<div id="page-manage" class="page">
+  <div class="container section">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:1.5rem;flex-wrap:wrap;gap:1rem">
+      <div>
+        <div class="section-title">Manage articles</div>
+        <div class="section-sub">Edit, delete, or change status of published and draft articles</div>
+      </div>
+      <button class="btn btn-accent" onclick="showPage('write',document.querySelector('.nav-write'))">+ New article</button>
+    </div>
+    <div style="overflow-x:auto">
+      <table class="manage-table">
+        <thead>
+          <tr>
+            <th>Title</th>
+            <th>Category</th>
+            <th>Author</th>
+            <th>Date</th>
+            <th>Status</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody id="manageBody"></tbody>
+      </table>
+      <div class="empty-state" id="manageEmpty">
+        <div class="big-icon">📋</div>
+        <h3>No articles yet</h3>
+        <p>Publish your first article using the <strong>Write</strong> button above.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<footer>
+  <strong>Apex Learning Network</strong> — Bangalore's trusted college admission consultants since 2015.<br>
+  <span style="font-size:12px;margin-top:6px;display:block">BTechinBangalore · Bangalorecollegeadmission · Guide India Foundation</span>
+</footer>
+
+<div class="success-toast" id="toast"></div>
+
+<script>
+// ============ DATA STORE ============
+var STORAGE_KEY = 'apex_blogs_v2';
+
+function loadPosts() {
+  try { return JSON.parse(localStorage.getItem(STORAGE_KEY)) || []; }
+  catch(e) { return []; }
+}
+
+function savePosts(posts) {
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(posts));
+}
+
+function getPosts() { return loadPosts(); }
+
+// Seed default posts if none exist
+function seedPosts() {
+  if(loadPosts().length > 0) return;
+  var defaults = [
+    {
+      id: 1, title: 'Management Quota Admissions in Top Bangalore Engineering Colleges 2026',
+      category: 'Engineering', author: 'Rishi — Apex Learning', status: 'published',
+      date: '2026-06-10', excerpt: 'A complete guide to securing management quota seats at RVCE, MSRIT, BMSCE, and PES University in the 2026 admissions cycle.',
+      content: '<h2>What is management quota?</h2><p>Management quota (also called institutional quota) refers to seats filled directly by the college management without going through KCET or COMEDK. These seats are typically 30–50% of total intake and are available across engineering, medical, dental, and management programmes.</p><h2>Top colleges with management quota</h2><ul><li><strong>RVCE</strong> — Fees approx ₹2.5–3.5 lakhs/year. Highly competitive.</li><li><strong>MSRIT</strong> — Fees approx ₹2–3 lakhs/year. Strong placement record.</li><li><strong>BMSCE</strong> — Fees approx ₹1.8–2.5 lakhs/year. Reputed autonomous college.</li><li><strong>PES University</strong> — Fees approx ₹3–4 lakhs/year. Strong tech focus.</li><li><strong>BMSIT</strong> — Fees approx ₹1.5–2.2 lakhs/year. Good for IT and CS streams.</li></ul><h2>Eligibility criteria</h2><p>Students must have scored minimum 45% in Physics, Chemistry, and Mathematics in Class 12 (40% for reserved categories). There is no upper age limit for management quota admissions.</p><blockquote>Management quota seats go fast — typically filled between May and July each year. Start your application early to secure your preferred college and branch.</blockquote><h2>How to apply through Apex Learning</h2><p>Contact us on WhatsApp with your Class 12 marks, preferred branch, and budget. We will shortlist colleges, confirm seat availability, and guide you through the entire documentation process.</p>',
+      tags: ['RVCE', 'management quota', 'engineering', '2026', 'Bangalore']
+    },
+    {
+      id: 2, title: 'NEET 2026: Which Bangalore Medical Colleges Accept Management Quota?',
+      category: 'Medical', author: 'Rishi — Apex Learning', status: 'published',
+      date: '2026-06-08', excerpt: 'A detailed look at Bangalore MBBS colleges offering management quota seats post-NEET 2026, including fees and eligibility.',
+      content: '<h2>Overview</h2><p>After NEET 2026 results, many students who cleared the exam but did not get government allotment are looking at management quota seats in private medical colleges. Bangalore has some of the best private medical colleges in South India.</p><h2>Key colleges</h2><ul><li><strong>Sapthagiri Medical College</strong> — Approx ₹15–18 lakhs/year for MBBS management quota.</li><li><strong>BGS Global Institute of Medical Sciences</strong> — Reputed NABH-accredited hospital.</li><li><strong>Ramaiah Medical College</strong> — Highly competitive. Strong alumni network.</li><li><strong>St. John\'s Medical College</strong> — One of the most prestigious in Karnataka.</li></ul><h2>Important conditions</h2><p>For MBBS management quota, students must have cleared NEET. The NEET cut-off for management quota is lower than government quota, but you still need a valid scorecard.</p><p>Fees can range from ₹12 lakhs to ₹25 lakhs per year depending on the college. Hostel, mess, and other fees are additional.</p><blockquote>Always verify college recognition from MCI/NMC before paying any fee. Apex Learning only works with NMC-approved institutions.</blockquote>',
+      tags: ['NEET', 'MBBS', 'medical', 'Bangalore', '2026']
+    },
+    {
+      id: 3, title: 'NRI Quota Admissions: Complete Guide for Overseas Students 2026',
+      category: 'NRI quota', author: 'Rishi — Apex Learning', status: 'published',
+      date: '2026-06-05', excerpt: 'NRI quota seats are available across engineering, medical, and management colleges in Bangalore. This guide covers who qualifies, fees in USD, and the process.',
+      content: '<h2>Who qualifies for NRI quota?</h2><p>NRI quota is available for students whose parents or guardians are Non-Resident Indians (NRIs), Overseas Citizens of India (OCI), or Persons of Indian Origin (PIO). The student themselves can be a resident of India.</p><h2>Advantages of NRI quota</h2><ul><li>Higher chance of admission even with lower marks</li><li>No KCET or COMEDK mandatory</li><li>Seats available in premium colleges</li><li>Process is faster and more direct</li></ul><h2>Fee structure</h2><p>NRI quota fees are typically quoted in USD. Engineering colleges charge between $3,000–$8,000 per year. Medical colleges charge between $15,000–$30,000 per year. These are paid in Indian Rupees equivalent at the time of admission.</p><h2>Documents required</h2><ul><li>NRI sponsor\'s passport and visa</li><li>Relationship proof (birth certificate/marriage certificate)</li><li>Student\'s Class 10 and 12 mark sheets</li><li>NEET scorecard (for medical NRI quota)</li><li>Bank statement of NRI sponsor</li></ul>',
+      tags: ['NRI quota', 'overseas', 'admission', '2026', 'USD fees']
+    }
+  ];
+  savePosts(defaults);
+}
+
+seedPosts();
+
+// ============ PAGE ROUTING ============
+var currentEditId = null;
+
+function showPage(name, btn) {
+  document.querySelectorAll('.page').forEach(function(p) { p.classList.remove('active'); });
+  document.querySelectorAll('.nav-links button').forEach(function(b) { b.classList.remove('active'); });
+  document.getElementById('page-' + name).classList.add('active');
+  if(btn) btn.classList.add('active');
+  if(name === 'blog') renderBlog('all');
+  if(name === 'manage') renderManage();
+  if(name === 'write' && !currentEditId) { clearForm(); }
+  window.scrollTo(0, 0);
+}
+
+// ============ FAQ ============
+var faqData = [
+  { q: 'What is management quota admission?', a: 'Management quota refers to seats filled directly by college management without KCET or COMEDK. Typically 30–50% of total seats. No rank cutoff — seats are filled based on marks + fees.', cat: 'management' },
+  { q: 'What documents are required for management quota?', a: 'Class 10 and 12 mark sheets, transfer certificate, migration certificate, passport-size photos, Aadhaar card, caste/income certificate (if applicable), NEET scorecard (for medical).', cat: 'management' },
+  { q: 'What is the management quota fee at RVCE?', a: 'RVCE management quota fees are approximately ₹2.5–3.5 lakhs per year for B.E. programmes. Total 4-year cost is approximately ₹10–14 lakhs. Hostel and mess are additional.', cat: 'fees' },
+  { q: 'Can I get engineering admission without KCET rank?', a: 'Yes. Through management quota or NRI quota, you can secure seats at private Bangalore engineering colleges without KCET. You need minimum 45% in PCM in Class 12.', cat: 'engineering' },
+  { q: 'What is the minimum NEET score for MBBS management quota?', a: 'NEET qualification is mandatory for all MBBS seats (including management quota) as per NMC rules. The minimum qualifying score is 50th percentile for general category. Management quota may admit at lower NEET ranks than government quota.', cat: 'medical' },
+  { q: 'Which are the top engineering colleges in Bangalore for management quota?', a: 'RVCE, MSRIT, BMSCE, PES University, BMSIT, RV Institute of Technology, Jain University, DSCE, and CMR Institute of Technology are among the best options.', cat: 'engineering' },
+  { q: 'What is NRI quota and who is eligible?', a: 'NRI quota is for students whose parent or guardian is an NRI/OCI/PIO. The student can be residing in India. Fees are charged in USD. No KCET is required; NEET is still required for medical NRI quota.', cat: 'nri' },
+  { q: 'What are the fees for NRI quota engineering admissions?', a: 'NRI quota engineering fees typically range from USD 3,000 to USD 8,000 per year (paid in INR equivalent). Some colleges charge a one-time NRI fee upfront.', cat: 'nri' },
+  { q: 'How does the admission process work through Apex Learning?', a: 'Contact us with your marks, preferred branch, and budget. We shortlist colleges, verify seat availability, assist with documentation, accompany you for admission, and follow up until the seat is secured.', cat: 'process' },
+  { q: 'Is there any guarantee of admission?', a: 'We work with verified seat availability from colleges. Admissions are subject to college rules and seat availability. We offer a "Guaranteed Seat" service for select colleges — contact us for details.', cat: 'process' },
+  { q: 'What are the fees for BDS (dental) management quota?', a: 'BDS management quota fees in Bangalore range from ₹4–8 lakhs per year depending on the college. Top colleges include Manipal, A.B. Shetty, JSS, and Yenepoya.', cat: 'medical' },
+  { q: 'Can students from outside Karnataka apply?', a: 'Yes. Management quota and NRI quota are open to students from all states. KCET is only for Karnataka residents; management quota has no such restriction.', cat: 'process' },
+  { q: 'What branches are available under engineering management quota?', a: 'CS, IT, AI/ML, ECE, Mechanical, Civil, Chemical, and more depending on the college. CS and AI/ML seats are the most competitive and fill up fastest.', cat: 'engineering' },
+  { q: 'How early should I apply for management quota seats?', a: 'Apply as soon as Class 12 results are declared (typically May–June). The best seats and colleges fill up quickly. Reach out to us immediately after your results are out.', cat: 'process' },
+  { q: 'Are there installment options for management quota fees?', a: 'Most colleges allow fees to be paid in two or three installments — typically one installment at admission time and the rest before the semester begins. Apex Learning negotiates payment terms on your behalf.', cat: 'fees' },
+  { q: 'What is the fee for BBA or B.Com management quota?', a: 'BBA/B.Com management quota fees in Bangalore colleges like CHRIST, Mount Carmel, Jain, and St. Joseph\'s range from ₹80,000 to ₹2 lakhs per year.', cat: 'fees' },
+  { q: 'Is KCET required for management quota admissions?', a: 'No. KCET rank is not required for management quota. However, for NRI or minority quota, KCET may be required at some colleges. We verify the exact requirement for each college.', cat: 'management' },
+  { q: 'How do I contact Apex Learning Network?', a: 'Call or WhatsApp: +91 98800 01234. Office: Bangalore. We are available Monday to Saturday, 9am to 7pm. We also assist students from Assam, Northeast India, and all other states.', cat: 'process' },
+  { q: 'What is the difference between management quota and direct admission?', a: 'These terms are often used interchangeably. Direct admission means seats not going through the government counselling process. Management quota is a subset of direct admission controlled by college management.', cat: 'management' },
+  { q: 'Can I change college after admission through management quota?', a: 'Yes, within the first year it is possible to apply for seat migration, but it is subject to college rules and Karnataka government regulations. Apex Learning can guide you through the migration process.', cat: 'process' }
+];
+
+var currentFAQCat = 'all';
+
+function renderFAQ(list) {
+  var container = document.getElementById('faqContainer');
+  var noResult = document.getElementById('faqNoResult');
+  container.innerHTML = '';
+  if (!list.length) { noResult.style.display = 'block'; return; }
+  noResult.style.display = 'none';
+  list.forEach(function(f, i) {
+    var div = document.createElement('div');
+    div.className = 'faq-item';
+    div.innerHTML = '<div class="faq-q" onclick="toggleFAQ(this)">' +
+      '<span>' + f.q + '</span><div class="faq-toggle">+</div></div>' +
+      '<div class="faq-a">' + f.a + '</div>';
+    container.appendChild(div);
+  });
+}
+
+function toggleFAQ(btn) {
+  var item = btn.closest('.faq-item');
+  var isOpen = item.classList.contains('open');
+  document.querySelectorAll('.faq-item.open').forEach(function(el) { el.classList.remove('open'); });
+  if (!isOpen) item.classList.add('open');
+}
+
+function setFAQCat(cat, el) {
+  currentFAQCat = cat;
+  document.querySelectorAll('#faqChips .chip').forEach(function(c) { c.classList.remove('active'); });
+  el.classList.add('active');
+  filterFAQ(document.getElementById('faqSearch').value);
+}
+
+function filterFAQ(q) {
+  var s = q.trim().toLowerCase();
+  var list = faqData.filter(function(f) { return currentFAQCat === 'all' || f.cat === currentFAQCat; });
+  if (s) list = list.filter(function(f) { return f.q.toLowerCase().includes(s) || f.a.toLowerCase().includes(s); });
+  renderFAQ(list);
+}
+
+renderFAQ(faqData);
+
+// ============ BLOG ============
+var currentBlogCat = 'all';
+
+function renderBlog(cat) {
+  currentBlogCat = cat;
+  var posts = getPosts().filter(function(p) { return p.status === 'published'; });
+  if (cat !== 'all') posts = posts.filter(function(p) { return p.category === cat; });
+  var grid = document.getElementById('blogGrid');
+  var empty = document.getElementById('blogEmpty');
+  grid.innerHTML = '';
+  if (!posts.length) { empty.style.display = 'block'; return; }
+  empty.style.display = 'none';
+  posts.slice().reverse().forEach(function(post) {
+    var card = document.createElement('div');
+    card.className = 'blog-card';
+    card.onclick = function() { viewPost(post.id); };
+    var emoji = {Engineering:'⚙️', Medical:'🏥', Dental:'🦷', 'Management quota':'📋', 'NRI quota':'🌐', Career:'🎯', Law:'⚖️', General:'📚'}[post.category] || '📝';
+    var tags = (post.tags || []).map(function(t) { return '<span class="tag">' + t + '</span>'; }).join('');
+    card.innerHTML = '<div class="blog-card-img"><div class="cat-badge">' + (post.category||'General') + '</div>' + emoji + '</div>' +
+      '<div class="blog-card-body">' +
+      '<div class="blog-card-date">' + formatDate(post.date) + ' · ' + (post.author||'Apex Learning') + '</div>' +
+      '<div class="blog-card-title">' + post.title + '</div>' +
+      '<div class="blog-card-excerpt">' + (post.excerpt || '') + '</div>' +
+      '</div>' +
+      '<div class="blog-card-footer"><div>' + tags + '</div><span class="read-more">Read →</span></div>';
+    grid.appendChild(card);
+  });
+}
+
+function setBlogCat(cat, el) {
+  document.querySelectorAll('#blogChips .chip').forEach(function(c) { c.classList.remove('active'); });
+  el.classList.add('active');
+  renderBlog(cat);
+}
+
+function viewPost(id) {
+  var post = getPosts().find(function(p) { return p.id === id; });
+  if (!post) return;
+  var tags = (post.tags || []).map(function(t) { return '<span class="tag">' + t + '</span>'; }).join('');
+  document.getElementById('blogFullContent').innerHTML =
+    '<div class="blog-full-back" onclick="showPage(\'blog\',document.querySelectorAll(\'.nav-links button\')[1])">← Back to blog</div>' +
+    '<div class="blog-full-cat">' + (post.category||'General') + '</div>' +
+    '<h1>' + post.title + '</h1>' +
+    '<div class="blog-full-meta">' +
+      '<span>📅 ' + formatDate(post.date) + '</span>' +
+      '<span>✍️ ' + (post.author||'Apex Learning') + '</span>' +
+    '</div>' +
+    '<div class="blog-full-content">' + post.content + '</div>' +
+    '<div class="divider"></div>' +
+    '<div style="font-size:13px;color:var(--muted)">' + tags + '</div>' +
+    '<div style="margin-top:2rem;padding:1.5rem;background:var(--accent-light);border-radius:10px;border:1px solid rgba(232,98,42,0.2)">' +
+      '<div style="font-weight:600;margin-bottom:6px">Need help with admissions?</div>' +
+      '<div style="font-size:14px;color:var(--muted);margin-bottom:1rem">Apex Learning Network has helped 500+ students secure seats across Karnataka\'s top colleges.</div>' +
+      '<a href="https://wa.me/919880001234" style="background:var(--accent);color:#fff;padding:10px 20px;border-radius:8px;font-size:14px;font-weight:500;display:inline-block">💬 WhatsApp us now</a>' +
+    '</div>';
+  document.querySelectorAll('.page').forEach(function(p) { p.classList.remove('active'); });
+  document.getElementById('page-blogview').classList.add('active');
+  window.scrollTo(0, 0);
+}
+
+// ============ WRITE / EDIT ============
+function clearForm() {
+  ['fTitle','fCategory','fAuthor','fStatus','fExcerpt','fContent','fTags'].forEach(function(id) {
+    var el = document.getElementById(id);
+    if(el) el.value = id === 'fAuthor' ? 'Rishi — Apex Learning' : (id === 'fStatus' ? 'published' : '');
+  });
+  document.getElementById('previewBox').style.display = 'none';
+  currentEditId = null;
+  document.getElementById('writeTitle').textContent = 'Write a new article';
+  document.getElementById('writeSub').textContent = 'Fill in the details below and publish your article to the blog.';
+}
+
+function getFormData() {
+  return {
+    title: document.getElementById('fTitle').value.trim(),
+    category: document.getElementById('fCategory').value,
+    author: document.getElementById('fAuthor').value.trim(),
+    status: document.getElementById('fStatus').value,
+    excerpt: document.getElementById('fExcerpt').value.trim(),
+    content: document.getElementById('fContent').value.trim(),
+    tags: document.getElementById('fTags').value.split(',').map(function(t) { return t.trim(); }).filter(Boolean)
+  };
+}
+
+function saveDraft() {
+  var data = getFormData();
+  data.status = 'draft';
+  if (!data.title) { alert('Please enter a title.'); return; }
+  savePost(data);
+  showToast('Draft saved!');
+}
+
+function publishPost() {
+  var data = getFormData();
+  if (!data.title) { alert('Please enter an article title.'); return; }
+  if (!data.category) { alert('Please select a category.'); return; }
+  if (!data.content) { alert('Please write some content.'); return; }
+  data.status = 'published';
+  savePost(data);
+  showToast('Article published! 🎉');
+  setTimeout(function() { showPage('blog', document.querySelectorAll('.nav-links button')[1]); }, 1200);
+}
+
+function savePost(data) {
+  var posts = loadPosts();
+  if (currentEditId) {
+    var idx = posts.findIndex(function(p) { return p.id === currentEditId; });
+    if (idx > -1) {
+      posts[idx] = Object.assign(posts[idx], data);
+    }
+  } else {
+    var newPost = Object.assign({ id: Date.now(), date: new Date().toISOString().slice(0,10) }, data);
+    posts.push(newPost);
+  }
+  savePosts(posts);
+  currentEditId = null;
+}
+
+function insertTag(tag) {
+  var ta = document.getElementById('fContent');
+  var sel = ta.value.substring(ta.selectionStart, ta.selectionEnd) || 'Your text here';
+  var insert = '<' + tag + '>' + sel + '</' + tag + '>\n';
+  insertAtCursor(ta, insert);
+}
+
+function insertUL() {
+  var ta = document.getElementById('fContent');
+  insertAtCursor(ta, '<ul>\n  <li>First item</li>\n  <li>Second item</li>\n  <li>Third item</li>\n</ul>\n');
+}
+
+function insertDivider() {
+  var ta = document.getElementById('fContent');
+  insertAtCursor(ta, '<hr style="border:none;border-top:1px solid #E4E7EC;margin:1.5rem 0">\n');
+}
+
+function insertAtCursor(ta, text) {
+  var start = ta.selectionStart;
+  ta.value = ta.value.substring(0, start) + text + ta.value.substring(ta.selectionEnd);
+  ta.selectionStart = ta.selectionEnd = start + text.length;
+  ta.focus();
+}
+
+function previewContent() {
+  var box = document.getElementById('previewBox');
+  var content = document.getElementById('fContent').value;
+  document.getElementById('previewContent').innerHTML = content || '<em style="color:var(--muted)">No content yet.</em>';
+  box.style.display = box.style.display === 'none' ? 'block' : 'none';
+}
+
+// ============ MANAGE ============
+function renderManage() {
+  var posts = loadPosts();
+  var tbody = document.getElementById('manageBody');
+  var empty = document.getElementById('manageEmpty');
+  tbody.innerHTML = '';
+  if (!posts.length) { empty.style.display = 'block'; return; }
+  empty.style.display = 'none';
+  posts.slice().reverse().forEach(function(post) {
+    var tr = document.createElement('tr');
+    tr.innerHTML = '<td style="max-width:280px"><div style="font-weight:500;font-size:14px;line-height:1.4">' + post.title + '</div></td>' +
+      '<td><span style="font-size:13px">' + (post.category||'—') + '</span></td>' +
+      '<td style="font-size:13px;color:var(--muted)">' + (post.author||'—') + '</td>' +
+      '<td style="font-size:13px;color:var(--muted);white-space:nowrap">' + formatDate(post.date) + '</td>' +
+      '<td><span class="badge ' + (post.status==='published'?'badge-published':'badge-draft') + '">' + (post.status==='published'?'Published':'Draft') + '</span></td>' +
+      '<td style="white-space:nowrap">' +
+        '<button class="action-btn" onclick="editPost(' + post.id + ')">Edit</button>' +
+        '<button class="action-btn" onclick="toggleStatus(' + post.id + ')">' + (post.status==='published'?'Unpublish':'Publish') + '</button>' +
+        '<button class="action-btn del" onclick="deletePost(' + post.id + ')">Delete</button>' +
+      '</td>';
+    tbody.appendChild(tr);
+  });
+}
+
+function editPost(id) {
+  var post = getPosts().find(function(p) { return p.id === id; });
+  if (!post) return;
+  currentEditId = id;
+  document.getElementById('fTitle').value = post.title || '';
+  document.getElementById('fCategory').value = post.category || '';
+  document.getElementById('fAuthor').value = post.author || '';
+  document.getElementById('fStatus').value = post.status || 'published';
+  document.getElementById('fExcerpt').value = post.excerpt || '';
+  document.getElementById('fContent').value = post.content || '';
+  document.getElementById('fTags').value = (post.tags||[]).join(', ');
+  document.getElementById('writeTitle').textContent = 'Edit article';
+  document.getElementById('writeSub').textContent = 'You are editing an existing article. Changes are saved when you click Publish.';
+  document.getElementById('previewBox').style.display = 'none';
+  showPage('write', document.querySelector('.nav-write'));
+}
+
+function toggleStatus(id) {
+  var posts = loadPosts();
+  var idx = posts.findIndex(function(p) { return p.id === id; });
+  if (idx > -1) {
+    posts[idx].status = posts[idx].status === 'published' ? 'draft' : 'published';
+    savePosts(posts);
+    renderManage();
+    showToast(posts[idx].status === 'published' ? 'Article published!' : 'Moved to draft');
+  }
+}
+
+function deletePost(id) {
+  if (!confirm('Delete this article? This cannot be undone.')) return;
+  var posts = loadPosts().filter(function(p) { return p.id !== id; });
+  savePosts(posts);
+  renderManage();
+  showToast('Article deleted');
+}
+
+// ============ UTILS ============
+function formatDate(d) {
+  if (!d) return '';
+  try {
+    var dt = new Date(d);
+    return dt.toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' });
+  } catch(e) { return d; }
+}
+
+function showToast(msg) {
+  var toast = document.getElementById('toast');
+  toast.textContent = '✓ ' + msg;
+  toast.style.display = 'block';
+  setTimeout(function() { toast.style.display = 'none'; }, 3000);
+}
+</script>
+</body>
+</html>
